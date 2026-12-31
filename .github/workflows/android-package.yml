@@ -23,27 +23,27 @@ jobs:
           if ([string]::IsNullOrWhiteSpace($env:UE_ROOT)) {
             throw 'Repository variable UE_ROOT is missing.'
           }
-          if (-not (Test-Path (Join-Path $env:UE_ROOT 'Engine\\Build\\BatchFiles\\RunUAT.bat'))) {
+          if (-not (Test-Path (Join-Path $env:UE_ROOT 'Engine\Build\BatchFiles\RunUAT.bat'))) {
             throw "UE_ROOT does not contain RunUAT.bat: $env:UE_ROOT"
           }
-          if (-not (Test-Path "$env:GITHUB_WORKSPACE\\ProjectSource.tar.gz.b64")) {
+          if (-not (Test-Path "$env:GITHUB_WORKSPACE\ProjectSource.tar.gz.b64")) {
             throw 'ProjectSource.tar.gz.b64 is missing from the repository.'
           }
 
       - name: Decode and extract Unreal project
         shell: pwsh
         run: |
-          $encoded = (Get-Content -LiteralPath "$env:GITHUB_WORKSPACE\\ProjectSource.tar.gz.b64" -Raw).Trim()
+          $encoded = (Get-Content -LiteralPath "$env:GITHUB_WORKSPACE\ProjectSource.tar.gz.b64" -Raw).Trim()
           $archiveBytes = [Convert]::FromBase64String($encoded)
-          [System.IO.File]::WriteAllBytes("$env:GITHUB_WORKSPACE\\ProjectSource.tar.gz", $archiveBytes)
-          tar -xzf "$env:GITHUB_WORKSPACE\\ProjectSource.tar.gz" -C "$env:GITHUB_WORKSPACE"
-          if (-not (Test-Path "$env:GITHUB_WORKSPACE\\RaveDriftMobile\\RaveDriftMobile.uproject")) {
+          [System.IO.File]::WriteAllBytes("$env:GITHUB_WORKSPACE\ProjectSource.tar.gz", $archiveBytes)
+          tar -xzf "$env:GITHUB_WORKSPACE\ProjectSource.tar.gz" -C "$env:GITHUB_WORKSPACE"
+          if (-not (Test-Path "$env:GITHUB_WORKSPACE\RaveDriftMobile\RaveDriftMobile.uproject")) {
             throw 'The expected .uproject file was not found after extraction.'
           }
 
       - name: Build and package Android
         shell: pwsh
-        run: .\\Scripts\\Build-Android.ps1
+        run: .\Scripts\Build-Android.ps1
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
