@@ -15,7 +15,7 @@ GitHub-hosted `windows-latest` به‌صورت عادی Unreal Engine را شا�
 
 1. در مخزن، `Settings → Actions → Runners → New self-hosted runner` را باز کن.
 2. سیستم‌عامل Windows x64 را انتخاب و دستورات نمایش‌داده‌شده‌ی GitHub را روی کامپیوتر دارای Unreal Engine اجرا کن.
-3. در مرحله‌ی پیکربندی Runner، labelهای `UE5` و `Android` را نیز اضافه کن. labelهای پیش‌فرض `self-hosted`, `Windows`, و `X64` هم باید موجود باشند.
+3. هنگام پیکربندی Runner، labelهای `UE5` و `Android` را نیز اضافه کن. labelهای پیش‌فرض `self-hosted`, `Windows`, و `X64` هم باید موجود باشند.
 4. Runner باید در وضعیت **Idle/Online** باشد تا Workflow اجرا شود.
 
 ## متغیر UE_ROOT
@@ -34,16 +34,18 @@ GitHub-hosted `windows-latest` به‌صورت عادی Unreal Engine را شا�
 3. روی **Run workflow** بزن.
 4. پس از اجرای موفق، از قسمت Artifacts فایل `DriftCircuitMobile-Android-APK` را دریافت کن.
 
-## ساخت محلی بدون GitHub Actions
+## باز کردن سورس یا ساخت محلی
 
-در PowerShell و از ریشه‌ی مخزن:
+`ProjectSource.tar.gz` را از مخزن دانلود و Extract کن. فایل پروژه در مسیر `RaveDriftMobile/RaveDriftMobile.uproject` است. آن را با Unreal Engine 5.4 باز کن.
+
+برای ساخت محلی APK، PowerShell را در ریشه‌ی مخزن باز کن:
 
 ```powershell
 $env:UE_ROOT = 'D:\Epic Games\UE_5.4'
 .\Scripts\Build-Android.ps1
 ```
 
-اسکریپت فایل سورس را در مسیر `RaveDriftMobile` انتظار دارد. در Workflow این فایل از `ProjectSource.tar.gz.b64` Decode و Extract می‌شود. برای باز کردن دستی پروژه، همین فایل را با Base64 decode کن، آرشیو `tar.gz` را Extract کن و سپس `RaveDriftMobile/RaveDriftMobile.uproject` را در Unreal Editor باز کن.
+اسکریپت انتظار دارد پوشه‌ی `RaveDriftMobile` در ریشه‌ی مخزن Extract شده باشد. خروجی‌ها در `BuildOutput` ذخیره می‌شوند.
 
 ## خروجی و عیب‌یابی
 
