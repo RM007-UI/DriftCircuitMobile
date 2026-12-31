@@ -1,6 +1,6 @@
 ## Drift Circuit Mobile — Unreal Engine 5 / Android
 
-پروژه‌ی مستقل رالی سه‌بعدی موبایل با UE 5.4 و C++. فایل `ProjectSource.tar.gz.b64` بسته‌ی فشرده‌ی سورس پروژه به‌شکل Base64 است؛ Workflow آن را در زمان Build Decode و Extract می‌کند.
+پروژه‌ی مستقل رالی سه‌بعدی موبایل با UE 5.4 و C++. سورس پروژه در `ProjectSource.tar.gz` قرار دارد و می‌توان آن را مستقیم دانلود و Extract کرد.
 
 برای ساخت APK از تب **Actions**، workflow با نام **Android Package (UE5)** را اجرا کن.
 
